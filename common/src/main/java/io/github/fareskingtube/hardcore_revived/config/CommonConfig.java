@@ -22,6 +22,9 @@ public class CommonConfig {
     @SerialEntry(comment = "The amount of hp a player loses when killing another player\nDefault: 4 (2 Hearts)")
     public int killPenalty = 4;
 
+    @SerialEntry(comment = "Warning message when joining a none hardcore world\nDefault: true")
+    public boolean hardcoreWarnMessage = true;
+
     public static void save() {
         HANDLER.save();
     }

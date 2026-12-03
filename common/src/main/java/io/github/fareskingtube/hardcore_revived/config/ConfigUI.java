@@ -1,6 +1,7 @@
 package io.github.fareskingtube.hardcore_revived.config;
 
 import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerFieldControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import io.github.fareskingtube.hardcore_revived.Constants;
@@ -49,6 +50,9 @@ public class ConfigUI {
                                                 .min(1)
                                                 .formatValue(val -> Component.literal(val + "t")))
                                         .build())
+                                .build())
+                        .group(OptionGroup.createBuilder()
+                                .name(ConfigTranslations.getGroupName("world"))
                                 .option(Option.<Integer>createBuilder()
                                         .name(ConfigTranslations.getOptionName("killPenalty"))
                                         .description(OptionDescription.of(ConfigTranslations.getOptionDescription("killPenalty")))
@@ -57,6 +61,13 @@ public class ConfigUI {
                                         .controller(opt -> IntegerFieldControllerBuilder.create(opt)
                                                 .min(0)
                                                 .formatValue(val -> Component.literal(val + "h")))
+                                        .build())
+                                .option(Option.<Boolean>createBuilder()
+                                        .name(ConfigTranslations.getOptionName("hardcoreWarnMessage"))
+                                        .description(OptionDescription.of(ConfigTranslations.getOptionDescription("hardcoreWarnMessage")))
+                                        .binding(true, () -> commonInstance.hardcoreWarnMessage,
+                                                val -> commonInstance.hardcoreWarnMessage = val)
+                                        .controller(BooleanControllerBuilder::create)
                                         .build())
                                 .build())
                         .build())

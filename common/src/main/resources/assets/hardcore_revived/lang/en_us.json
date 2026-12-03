@@ -15,7 +15,10 @@
   "config.hardcore_revived.option.description.apply_blur": "Whether the player selection screen has a blur on the background",
 
   "config.hardcore_revived.group.items": "Items",
+  "config.hardcore_revived.group.world": "World",
 
+  "config.hardcore_revived.option.hardcoreWarnMessage": "Hardcore Warning Message",
+  "config.hardcore_revived.option.description.hardcoreWarnMessage": "Warning message when joining a none hardcore world",
   "config.hardcore_revived.option.heartActivationTime": "Heart Activation Time",
   "config.hardcore_revived.option.description.heartActivationTime": "The time it takes to open the player selector screen from using the heart",
   "config.hardcore_revived.option.killPenalty": "Kill Penalty",
@@ -27,6 +30,9 @@
 
   "misc.hardcore_revived.player_kill_warn": "Killing a player may result in \"Punishment\" ",
   "misc.hardcore_revived.player_kill": "Punishment be upon you",
+
+  "selectWorld.hardcore_revived.message_disable": "\n(This message can be disabled in the common config)",
+  "selectWorld.hardcore_revived.hardcore_warn": "The world you have joined isn't hardcore. Hardcore Revived will not work properly unless the world is hardcore.",
 
   "item.hardcore_revived.butcher_knife": "Butcher Knife",
   "item.hardcore_revived.butcher_knife.tooltip_0": "Use to kill a passive mob to obtain blood",
@@ -46,4 +52,5 @@
   "block.hardcore_revived.dead_man_switch": "Dead Man Switch",
 
   "itemGroup.hardcore_revived.hardcore_revived_group": "Hardcore Revived"
+
 }

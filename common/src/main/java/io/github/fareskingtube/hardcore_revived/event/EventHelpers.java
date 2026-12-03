@@ -90,7 +90,14 @@ public class EventHelpers {
         MinecraftServer server = player.getServer();
 
         if (server == null) return;
+        // Sending warn message
+        if (!server.isHardcore() && CommonConfig.HANDLER.instance().hardcoreWarnMessage) {
+            player.sendSystemMessage(
+                    Component.translatable("selectWorld.hardcore_revived.hardcore_warn").withStyle(ChatFormatting.DARK_RED)
+                            .append(Component.translatable("selectWorld.hardcore_revived.message_disable").withStyle(ChatFormatting.GRAY)));
+        }
 
+        // Reviving player if queued
         RevivalQueueState state = RevivalQueueState.get(server);
 
         QueuedPlayer queuedPlayer = state.getPlayer(player.getUUID());
@@ -100,7 +107,6 @@ public class EventHelpers {
         ServerLevel world = server.getLevel(queuedPlayer.world());
 
         if (world == null) return;
-
         if (world.getBlockEntity(queuedPlayer.pos()) instanceof RevivalAltarBlockEntity revivalAltarBlockEntity) {
             if (revivalAltarBlockEntity.isMultiblock(world, revivalAltarBlockEntity.getBlockPos())) {
                 revivalAltarBlockEntity.revivePlayer();
