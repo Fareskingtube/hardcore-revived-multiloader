@@ -3,14 +3,19 @@
   "icon": "hardcore_revived:binding_tablet",
   "category": "hardcore_revived:item_category",
   "pages": [
-    "Can be used in a $(l:block/dead_man_switch_entry)$(#5f1912)Dead Man Switch$() to receive a redstone signal.",
     {
       "type": "patchouli:spotlight",
       "title": "Binding Tablet",
-      "text": "To bind the binding tablet use $(l)[$(k:key.use)+$(k:key.sneak)]$() and it will be $(#5f1912)bound$() to you.",
+      "text": "Can be used in a $(l:block/dead_man_switch_entry)$(#5f1912)Dead Man Switch$() to receive a redstone signal.$(br2)To bind the binding tablet use $(l)[$(k:key.use)+$(k:key.sneak)]$() and it will be $(#5f1912)bound$() to you.",
       "item": {
         "item": "hardcore_revived:binding_tablet"
       }
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Binding Tablet",
+      "recipe": "hardcore_revived:binding_tablet",
+      "text": ""
     }
   ]
 }
