@@ -1,0 +1,13 @@
+{
+  "name": "Dead Man Switch",
+  "icon": "hardcore_revived:dead_man_switch",
+  "category": "hardcore_revived:block_category",
+  "pages": [
+    "The $(l)Dead Man Switch$() is a functional block that pulses a redstone signal once a select player has $(#5f1912)died$().$(br2)For the Dead Man Switch to work you have to put a $(l:item/binding_tablet_entry)$(#5f1912)Bound Tablet$() inside it. Once the player the  tablet is $(#5f1912)bound$() to dies the Dead Man Switch will fire a short redstone pulse.",
+    {
+      "type": "patchouli:crafting",
+      "title": "Dead Man Switch",
+      "recipe": "hardcore_revived:dead_man_switch"
+    }
+  ]
+}

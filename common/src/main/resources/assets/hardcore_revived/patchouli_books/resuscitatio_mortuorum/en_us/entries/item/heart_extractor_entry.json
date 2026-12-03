@@ -3,7 +3,7 @@
   "icon": "hardcore_revived:heart_extractor",
   "category": "hardcore_revived:item_category",
   "pages": [
-    "The heart extractor is used to.. extract hearts. Just craft it and Hold $(l)[Right Click]$() in the air and it will extract one of your hearts and give it to you.$(br2)$(c)Be careful it only has one use.",
+    "The heart extractor is used to.. extract hearts. Just craft it and Hold $(l)[$(k:key.use)]$() in the air and it will extract one of your hearts and give it to you.$(br2)$(c)Be careful it only has one use.",
     {
       "type": "patchouli:crafting",
       "title": "Heart Extractor Recipe",
