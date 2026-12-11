@@ -296,7 +296,7 @@ public class PlayerSelectorScreen extends Screen {
                     PlayerSkin textures = skinFuture.getNow(
                             Minecraft.getInstance().getSkinManager().getInsecureSkin(profileToRender)
                     );
-
+                    
                     PlayerFaceRenderer.draw(context, textures, headX, headY, headSize);
 
                     /* Draw text */

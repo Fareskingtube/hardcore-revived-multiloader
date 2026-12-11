@@ -47,6 +47,9 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
     private int ticks = 0;
     private float prevRotation = 0;
     private float rotation = 0;
+    private float prevHeight = 0.0F;
+    private float height = 0.0F;
+    private boolean heightBobUp = true;
 
     public RevivalAltarBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.REVIVAL_ALTAR_BE, pos, state);
@@ -58,6 +61,15 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
         if (this.getLevel() == null) return;
         this.prevRotation = this.rotation;
         this.rotation = this.rotation + 5f % 360f;
+        this.prevHeight = this.height;
+
+        if (this.height >= 0.3f) {
+            this.heightBobUp = false;
+        } else if (this.height <= 0) {
+            this.heightBobUp = true;
+        }
+
+        this.height += this.heightBobUp ? 0.005f : -0.005f;
 
         Level world = this.getLevel();
 
@@ -68,7 +80,7 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
                 this.removeQueuedPlayer();
             }
             this.isMultiblock = currentIsMultiblock;
-            if (this.isMultiblock && this.getItem(0) != null) {
+            if (this.isMultiblock && !this.getItem(0).isEmpty()) {
                 this.queuePlayerRevival();
             }
         }
@@ -278,6 +290,21 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
     public float getPrevRotation() {
         return prevRotation;
     }
+
+    public float getPrevHeight() {
+        return prevHeight;
+    }
+
+    public float getHeight() {
+        return height;
+    }
+
+    public float getRenderHeight(RevivalAltarBlockEntity entity, float tickDelta) {
+        float delta = entity.getHeight() - entity.getPrevHeight();
+
+        return entity.getPrevHeight() + delta * tickDelta;
+    }
+
 
     public float getRenderingRotation(RevivalAltarBlockEntity entity, float tickDelta) {
         float delta = entity.getRotation() - entity.getPrevRotation();
