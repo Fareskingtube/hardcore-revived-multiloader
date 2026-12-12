@@ -16,13 +16,16 @@
 
   "config.hardcore_revived.group.items": "Items",
   "config.hardcore_revived.group.world": "World",
+  "config.hardcore_revived.group.generation": "World Generation",
 
-  "config.hardcore_revived.option.hardcoreWarnMessage": "Hardcore Warning Message",
-  "config.hardcore_revived.option.description.hardcoreWarnMessage": "Warning message when joining a none hardcore world",
   "config.hardcore_revived.option.heartActivationTime": "Heart Activation Time",
   "config.hardcore_revived.option.description.heartActivationTime": "The time it takes to open the player selector screen from using the heart",
   "config.hardcore_revived.option.killPenalty": "Kill Penalty",
   "config.hardcore_revived.option.description.killPenalty": "The amount of hp a player loses when killing another player",
+  "config.hardcore_revived.option.hardcoreWarnMessage": "Hardcore Warning Message",
+  "config.hardcore_revived.option.description.hardcoreWarnMessage": "Warning message when joining a none hardcore world",
+  "config.hardcore_revived.option.spawnHearts": "Spawn Hardcore Hearts",
+  "config.hardcore_revived.option.description.spawnHearts": "Spawns hardcore hearts in ancient city chests \n\nChance: 7% x2 per chest",
 
   "gui.hardcore_revived.player_selector_screen.title": "Select a player",
   "gui.hardcore_revived.player_selector_screen.search": "Search for a player...",

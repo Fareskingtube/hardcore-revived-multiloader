@@ -70,6 +70,16 @@ public class ConfigUI {
                                         .controller(BooleanControllerBuilder::create)
                                         .build())
                                 .build())
+                        .group(OptionGroup.createBuilder()
+                                .name(ConfigTranslations.getGroupName("generation"))
+                                .option(Option.<Boolean>createBuilder()
+                                        .name(ConfigTranslations.getOptionName("spawnHearts"))
+                                        .description(OptionDescription.of(ConfigTranslations.getOptionDescription("spawnHearts")))
+                                        .binding(true, () -> commonInstance.spawnHearts,
+                                                val -> commonInstance.spawnHearts = val)
+                                        .controller(BooleanControllerBuilder::create)
+                                        .build())
+                                .build())
                         .build())
                 .save(() -> {
                     ClientConfig.save();

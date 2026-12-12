@@ -8,6 +8,7 @@ import io.github.fareskingtube.hardcore_revived.config.CommonConfig;
 import io.github.fareskingtube.hardcore_revived.config.ConfigUI;
 import io.github.fareskingtube.hardcore_revived.item.ModCreativeTabs;
 import io.github.fareskingtube.hardcore_revived.item.ModItems;
+import io.github.fareskingtube.hardcore_revived.loot.ModLootTablesModifiers;
 import io.github.fareskingtube.hardcore_revived.multiblock.ModMultiblocks;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,8 @@ import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.LootTableLoadEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.function.BiConsumer;
@@ -54,6 +57,10 @@ public class HardcoreRevived {
         bind(Registries.BLOCK_ENTITY_TYPE, ModBlockEntities::registerBlockEntities);
 
         eventBus.addListener((FMLCommonSetupEvent event) -> ModMultiblocks.registerModMultiBlocks());
+
+        Constants.LOG.info("Registering Mod Loot Table Modifiers for " + Constants.MOD_ID);
+        NeoForge.EVENT_BUS.addListener((LootTableLoadEvent event) -> ModLootTablesModifiers.modifyLootTables(event.getName(),
+                pool -> event.getTable().addPool(pool.build())));
     }
 
     /**

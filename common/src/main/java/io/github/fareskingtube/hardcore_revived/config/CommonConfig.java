@@ -25,6 +25,9 @@ public class CommonConfig {
     @SerialEntry(comment = "Warning message when joining a none hardcore world\nDefault: true")
     public boolean hardcoreWarnMessage = true;
 
+    @SerialEntry(comment = "Spawns hardcore hearts in ancient city chests \nChance: ~7% x2 per chest  \nDefault: true")
+    public boolean spawnHearts = true;
+
     public static void save() {
         HANDLER.save();
     }
