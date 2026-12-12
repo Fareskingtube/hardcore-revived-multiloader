@@ -15,8 +15,6 @@ heart in it.
 
 The Revival Altar is the center of this mod it has 2 main functions:
 
-[//]: # (TODO: Edit README.md to reflect the new revival system)
-
 1. It passively gives you regeneration while within its range.
 2. Allows you to revive your friends by placing a heart in it then getting your dead friend by selecting them with the hardcore heart.
 

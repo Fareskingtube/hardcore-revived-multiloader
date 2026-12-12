@@ -16,7 +16,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-// TODO: Make HardcoreHeartItem spawn in ancient city chests
 public class HardcoreHeartItem extends HoldActivateItem {
 
     public HardcoreHeartItem(Properties settings) {

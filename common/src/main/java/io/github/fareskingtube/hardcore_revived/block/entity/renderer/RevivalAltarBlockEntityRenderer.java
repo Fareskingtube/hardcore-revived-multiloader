@@ -22,6 +22,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.phys.AABB;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -39,7 +40,9 @@ public class RevivalAltarBlockEntityRenderer implements BlockEntityRenderer<Revi
 
         ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
         ItemStack stack = entity.getItem(0);
+        Level level = entity.getLevel();
         if (stack.isEmpty()) return;
+        if (level == null) return;
 
         // Rotating heart with sizing
         matrices.pushPose();
@@ -51,11 +54,11 @@ public class RevivalAltarBlockEntityRenderer implements BlockEntityRenderer<Revi
         itemRenderer.renderStatic(
                 stack,
                 ItemDisplayContext.GUI,
-                getLightLevel(entity.getLevel(), entity.getBlockPos()),
+                getLightLevel(level, entity.getBlockPos()),
                 OverlayTexture.NO_OVERLAY,
                 matrices,
                 vertexConsumers,
-                entity.getLevel(),
+                level,
                 0
         );
 
@@ -90,12 +93,17 @@ public class RevivalAltarBlockEntityRenderer implements BlockEntityRenderer<Revi
 
         model.renderToBuffer(matrices,
                 vertexConsumers.getBuffer(RenderType.entityTranslucentCull(textures.texture())),
-                getLightLevel(entity.getLevel(), entity.getBlockPos()),
+                getLightLevel(level, entity.getBlockPos()),
                 OverlayTexture.NO_OVERLAY, color);
         matrices.popPose();
     }
 
     // TODO: use getRenderBoundingBoxafter when updating to 1.21.2+ to render the heart and skin off screen
+    @SuppressWarnings("unused")
+    public AABB getRenderBoundingBox(RevivalAltarBlockEntity blockEntity) {
+        BlockPos pos = blockEntity.getBlockPos();
+        return new AABB(pos).inflate(2);
+    }
 
     private int getLightLevel(Level world, BlockPos pos) {
         int bLight = world.getLightEngine().getLayerListener(LightLayer.BLOCK).getLightValue(pos);
