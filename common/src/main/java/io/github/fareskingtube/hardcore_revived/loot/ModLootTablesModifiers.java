@@ -1,5 +1,6 @@
 package io.github.fareskingtube.hardcore_revived.loot;
 
+import io.github.fareskingtube.hardcore_revived.config.CommonConfig;
 import io.github.fareskingtube.hardcore_revived.item.ModItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
@@ -16,7 +17,8 @@ public class ModLootTablesModifiers {
     private static final ResourceLocation ANCIENT_CITY_CHEST = BuiltInLootTables.ANCIENT_CITY.location();
 
     public static void modifyLootTables(ResourceLocation id, Consumer<LootPool.Builder> addPool) {
-        if (ANCIENT_CITY_CHEST.equals(id)) {
+        CommonConfig config = CommonConfig.HANDLER.instance();
+        if (ANCIENT_CITY_CHEST.equals(id) && config.spawnHearts) {
             addPool.accept(LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(2))
                     .add(LootItem.lootTableItem(ModItems.HARDCORE_HEART)

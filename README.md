@@ -31,7 +31,7 @@ https://github.com/user-attachments/assets/c0356ec8-9b5f-44b7-9f89-281fc2a50836
 ## Hardcore Heart
 
 This item is the physical manifestation of your heart in your hand.
-It can be obtained via **heart extractor**.
+It can be obtained via **heart extractor** *(Or in ancient city chests)*.
 Once you have a heart it can be reinjected via **Heart Injector**,
 gifted to a friend or thrown into lava.
 
@@ -130,8 +130,7 @@ The **known** places where generative was used to write code:
 
 ## Authors
 
-1. **[![](https://minotar.net/helm/d6313fc2-7814-4de1-8326-a468c509d038/15)](https://namemc.com/profile/d6313fc2-7814-4de1-8326-a468c509d038)[Fareskingtube](https://github.com/Fareskingtube) (
-   Main & Only Dev, Main Artist, 3D Artist, Builder, etc.)**
+1. **[![](https://minotar.net/helm/d6313fc2-7814-4de1-8326-a468c509d038/15)](https://namemc.com/profile/d6313fc2-7814-4de1-8326-a468c509d038)[Fareskingtube](https://github.com/Fareskingtube) (Main & Only Dev, Main Artist, 3D Artist, Builder, etc.)**
 
 2. [![](https://minotar.net/helm/ec20c236-b99c-4d42-a633-dedcc41c4f94/15)](https://namemc.com/profile/ec20c236-b99c-4d42-a633-dedcc41c4f94)
    [Itsbluefire_](https://namemc.com/profile/ec20c236-b99c-4d42-a633-dedcc41c4f94) (Builder)

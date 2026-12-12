@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "title": "Hardcore Heart",
-      "text": "The manifestation of your heart in your hand. Can be obtained by a $(l:item/heart_extractor_entry)$(#5f1912)Heart Extractor.$()$(br2)You can also inject it back: $(l:item/heart_injector_entry)$(#5f1912)Heart Injector$().",
+      "text": "The manifestation of your heart in your hand. Can be obtained by a $(l:item/heart_extractor_entry)$(#5f1912)Heart Extractor$() $(o)(Or in ancient city chests).$()$(br2)You can also inject it back: $(l:item/heart_injector_entry)$(#5f1912)Heart Injector$().",
       "item": {
         "item": "hardcore_revived:hardcore_heart"
       }
