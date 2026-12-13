@@ -1,6 +1,7 @@
 package io.github.fareskingtube.hardcore_revived.item.custom;
 
 
+import io.github.fareskingtube.hardcore_revived.component.ModDataComponentTypes;
 import io.github.fareskingtube.hardcore_revived.item.ModItems;
 import io.github.fareskingtube.hardcore_revived.item.client.HeartExtractorRenderer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -41,6 +42,7 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level world, LivingEntity user) {
+        stack.set(ModDataComponentTypes.IS_USING, false);
         useDuration = 0;
         if (!world.isClientSide()) {
             AttributeInstance maxHealth = user.getAttribute(Attributes.MAX_HEALTH);
@@ -72,17 +74,19 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
 
     @Override
     public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.SPYGLASS;
+        return UseAnim.NONE;
     }
 
     @Override
     public void onUseTick(Level level, LivingEntity livingEntity, ItemStack stack, int remainingUseDuration) {
+        stack.set(ModDataComponentTypes.IS_USING, true);
         useDuration = getUseDuration(stack, livingEntity) - remainingUseDuration;
         super.onUseTick(level, livingEntity, stack, remainingUseDuration);
     }
 
     @Override
     public boolean useOnRelease(ItemStack stack) {
+        stack.set(ModDataComponentTypes.IS_USING, false);
         useDuration = 0;
         return super.useOnRelease(stack);
     }

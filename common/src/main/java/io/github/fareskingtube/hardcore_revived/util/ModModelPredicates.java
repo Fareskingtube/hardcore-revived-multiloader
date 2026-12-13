@@ -16,5 +16,12 @@ public class ModModelPredicates {
                     return hasHeart != null && hasHeart ? 1f : 0f;
                 }
         );
+        ItemProperties.register(ModItems.HEART_EXTRACTOR,
+                ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "is_using"),
+                (stack, world, entity, seed) -> {
+                    Boolean is_using = stack.get(ModDataComponentTypes.IS_USING);
+                    return is_using != null && is_using ? 1f : 0f;
+                }
+        );
     }
 }

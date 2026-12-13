@@ -113,6 +113,14 @@
       ]
     }
   },
+  "overrides": [
+    {
+      "predicate": {
+        "hardcore_revived:is_using": 1
+      },
+      "model": "hardcore_revived:item/heart_extractor_using"
+    }
+  ],
   "textures": {
     "particle": "hardcore_revived:item/heart_extractor"
   }

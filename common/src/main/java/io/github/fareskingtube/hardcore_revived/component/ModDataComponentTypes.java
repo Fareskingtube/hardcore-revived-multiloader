@@ -23,6 +23,9 @@ public class ModDataComponentTypes {
     public static final DataComponentType<GameProfile> SELECTED_PLAYER = registerDataComponentType("selected_player",
             gameProfileBuilder -> gameProfileBuilder.persistent(ExtraCodecs.GAME_PROFILE).networkSynchronized(ByteBufCodecs.GAME_PROFILE));
 
+    public static final DataComponentType<Boolean> IS_USING = registerDataComponentType("is_using",
+            booleanBuilder -> booleanBuilder.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
     private static <T> DataComponentType<T> registerDataComponentType(String name, UnaryOperator<DataComponentType.Builder<T>> builderOperator) {
         DataComponentType<T> type = builderOperator.apply(DataComponentType.builder()).build();
         DATA_COMPONENT_TYPES.put(type, ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, name));
