@@ -26,6 +26,8 @@ dependencies {
     compileOnly group: "vazkii.patchouli", name: "Patchouli-xplat", version: "${patchouli_version}", transitive: false
     // Yet Another Config Lib. Used to make the configs.
     compileOnly "dev.isxander:yet-another-config-lib:${yacl_version}-neoforge"
+    // GeckoLib. Used for item animations
+    compileOnly "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
 }
 
 configurations {

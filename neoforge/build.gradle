@@ -8,6 +8,8 @@ dependencies {
     implementation("vazkii.patchouli:Patchouli:${patchouli_version}-NEOFORGE")
     // Yet Another Config Lib. Used to make the configs.
     implementation("dev.isxander:yet-another-config-lib:${yacl_version}-neoforge")
+    // GeckoLib. Used for item animations
+    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
 }
 
 neoForge {

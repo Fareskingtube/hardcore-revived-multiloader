@@ -16,6 +16,8 @@ dependencies {
     modImplementation "vazkii.patchouli:Patchouli:${patchouli_version}-FABRIC"
     // Yet Another Config Lib. Used to make the configs.
     modImplementation "dev.isxander:yet-another-config-lib:${yacl_version}-fabric"
+    // GeckoLib. Used for item animations
+    modImplementation "software.bernie.geckolib:geckolib-fabric-${minecraft_version}:${geckolib_version}"
 }
 
 loom {
@@ -23,6 +25,7 @@ loom {
     if (aw.exists()) {
         accessWidenerPath.set(aw)
     }
+    // TODO: Remove later when working with mixins
     mixin {
         defaultRefmapName.set("${mod_id}.refmap.json")
     }
