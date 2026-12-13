@@ -1,0 +1,135 @@
+{
+	"format_version": "1.21.110",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 32,
+				"texture_height": 32,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "Handle",
+					"pivot": [0, -1, 0],
+					"cubes": [
+						{"origin": [-1.25, 9, -1.25], "size": [2.5, 2, 2.5], "uv": [8, 8]},
+						{"origin": [-1, 0, -1], "size": [2, 12, 2], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "Chalice",
+					"pivot": [-2, 12.5, 2]
+				},
+				{
+					"name": "finger",
+					"parent": "Chalice",
+					"pivot": [0, 16.5, 0],
+					"rotation": [0, -90, 0]
+				},
+				{
+					"name": "lower",
+					"parent": "finger",
+					"pivot": [-2, 12.5, 2],
+					"cubes": [
+						{"origin": [-3, 12.5, 1], "size": [2, 4, 1], "pivot": [-2, 12.5, 2], "rotation": [-27.5, -45, 0], "uv": [8, 12]}
+					]
+				},
+				{
+					"name": "upper",
+					"parent": "finger",
+					"pivot": [-3.25, 16, 3.25],
+					"cubes": [
+						{"origin": [-4.25, 16, 2.25], "size": [2, 4.5, 1], "inflate": -0.001, "pivot": [-3.25, 16, 3.25], "rotation": [17.5, -45, 0], "uv": [0, 14]}
+					]
+				},
+				{
+					"name": "finger2",
+					"parent": "Chalice",
+					"pivot": [0, 16.5, 0],
+					"rotation": [0, 180, 0]
+				},
+				{
+					"name": "lower2",
+					"parent": "finger2",
+					"pivot": [-2, 12.5, 2],
+					"cubes": [
+						{"origin": [-3, 12.5, 1], "size": [2, 4, 1], "pivot": [-2, 12.5, 2], "rotation": [-22.5, -45, 0], "uv": [14, 12]}
+					]
+				},
+				{
+					"name": "upper2",
+					"parent": "finger2",
+					"pivot": [-3, 16, 3],
+					"cubes": [
+						{"origin": [-4, 16, 2], "size": [2, 4.5, 1], "inflate": -0.0001, "pivot": [-3, 16, 3], "rotation": [22.5, -45, 0], "uv": [16, 4]}
+					]
+				},
+				{
+					"name": "finger3",
+					"parent": "Chalice",
+					"pivot": [0, 16.5, 0],
+					"rotation": [0, 90, 0]
+				},
+				{
+					"name": "lower3",
+					"parent": "finger3",
+					"pivot": [-2, 12.5, 2],
+					"cubes": [
+						{"origin": [-3, 12.5, 1], "size": [2, 4, 1], "pivot": [-2, 12.5, 2], "rotation": [-22.5, -45, 0], "uv": [6, 17]}
+					]
+				},
+				{
+					"name": "upper3",
+					"parent": "finger3",
+					"pivot": [-3, 16, 3],
+					"cubes": [
+						{"origin": [-4, 16, 2], "size": [2, 4.5, 1], "inflate": -0.0001, "pivot": [-3, 16, 3], "rotation": [22.5, -45, 0], "uv": [12, 17]}
+					]
+				},
+				{
+					"name": "finger4",
+					"parent": "Chalice",
+					"pivot": [0, 16.5, 0]
+				},
+				{
+					"name": "lower4",
+					"parent": "finger4",
+					"pivot": [-2, 12.5, 2],
+					"cubes": [
+						{"origin": [-3, 12.5, 1], "size": [2, 4, 1], "pivot": [-2, 12.5, 2], "rotation": [-22.5, -45, 0], "uv": [18, 17]}
+					]
+				},
+				{
+					"name": "upper4",
+					"parent": "finger4",
+					"pivot": [-3, 16, 3],
+					"cubes": [
+						{"origin": [-4, 16, 2], "size": [2, 4.5, 1], "inflate": -0.0001, "pivot": [-3, 16, 3], "rotation": [22.5, -45, 0], "uv": [0, 19]}
+					]
+				},
+				{
+					"name": "hand",
+					"parent": "Chalice",
+					"pivot": [-2, 11, 1.25],
+					"cubes": [
+						{"origin": [-1.75, 12, -1.5], "size": [3.25, 1, 3], "uv": [8, 0]},
+						{"origin": [-2.25, 12.25, -2], "size": [1.25, 1, 1], "uv": [16, 9]},
+						{"origin": [-2.25, 12.25, 0.75], "size": [1.25, 1, 1], "uv": [20, 0]},
+						{"origin": [0.75, 12.25, 1], "size": [1.25, 1, 1], "uv": [20, 2]},
+						{"origin": [0.75, 12.25, -2], "size": [1.25, 1, 1], "uv": [20, 9]}
+					]
+				},
+				{
+					"name": "eye",
+					"pivot": [-0.20711, 15.5, 0],
+					"cubes": [
+						{"origin": [-0.5, 15, -0.5], "size": [2, 2, 2], "pivot": [0.5, 15, 0.5], "rotation": [35.26439, 30, -35.26439], "uv": [8, 4]}
+					]
+				}
+			]
+		}
+	]
+}

@@ -2,6 +2,8 @@ package io.github.fareskingtube.hardcore_revived.item.custom;
 
 
 import io.github.fareskingtube.hardcore_revived.item.ModItems;
+import io.github.fareskingtube.hardcore_revived.item.client.HeartExtractorRenderer;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -14,15 +16,32 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animatable.client.GeoRenderProvider;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.Animation;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.RenderUtil;
 
-public class HeartExtractorItem extends HoldActivateItem {
+import java.util.function.Consumer;
+
+public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
+    private AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
+    private int useDuration = 0;
+
     public HeartExtractorItem(Properties settings) {
-        super(settings, 50);
+        super(settings, 220);
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level world, LivingEntity user) {
+        useDuration = 0;
         if (!world.isClientSide()) {
             AttributeInstance maxHealth = user.getAttribute(Attributes.MAX_HEALTH);
             if (maxHealth != null && maxHealth.getValue() - 2 > 0) {
@@ -49,5 +68,56 @@ public class HeartExtractorItem extends HoldActivateItem {
         }
         world.playSound(null, user.blockPosition(), SoundEvents.LAVA_EXTINGUISH, SoundSource.PLAYERS, 1F, 1F);
         return InteractionResultHolder.fail(itemStack);
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.SPYGLASS;
+    }
+
+    @Override
+    public void onUseTick(Level level, LivingEntity livingEntity, ItemStack stack, int remainingUseDuration) {
+        useDuration = getUseDuration(stack, livingEntity) - remainingUseDuration;
+        super.onUseTick(level, livingEntity, stack, remainingUseDuration);
+    }
+
+    @Override
+    public boolean useOnRelease(ItemStack stack) {
+        useDuration = 0;
+        return super.useOnRelease(stack);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController(this, "idle/extract", 0, state -> {
+            if (this.useDuration > 0) {
+                return state.setAndContinue(RawAnimation.begin().then("extract",
+                        Animation.LoopType.DEFAULT));
+            }
+            return state.setAndContinue(RawAnimation.begin().then("idle",
+                    Animation.LoopType.LOOP));
+        }));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
+    }
+
+    @Override
+    public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+        consumer.accept(new GeoRenderProvider() {
+            private final HeartExtractorRenderer renderer = new HeartExtractorRenderer();
+
+            @Override
+            public @Nullable BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+                return this.renderer;
+            }
+        });
+    }
+
+    @Override
+    public double getTick(Object itemStack) {
+        return RenderUtil.getCurrentTick();
     }
 }
