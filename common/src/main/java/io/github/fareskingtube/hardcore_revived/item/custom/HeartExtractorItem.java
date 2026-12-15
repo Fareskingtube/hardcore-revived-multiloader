@@ -1,6 +1,7 @@
 package io.github.fareskingtube.hardcore_revived.item.custom;
 
 
+import dev.chocoboy.cascade.Vfx;
 import io.github.fareskingtube.hardcore_revived.component.ModDataComponentTypes;
 import io.github.fareskingtube.hardcore_revived.item.ModItems;
 import io.github.fareskingtube.hardcore_revived.item.client.HeartExtractorRenderer;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
@@ -35,6 +37,7 @@ import java.util.function.Consumer;
 public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
     private AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private int useDuration = 0;
+    private int number_of_plays = 0;
 
     public HeartExtractorItem(Properties settings) {
         super(settings, 220);
@@ -44,6 +47,7 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
     public ItemStack finishUsingItem(ItemStack stack, Level world, LivingEntity user) {
         stack.set(ModDataComponentTypes.IS_USING, false);
         useDuration = 0;
+        number_of_plays = 0;
         if (!world.isClientSide()) {
             AttributeInstance maxHealth = user.getAttribute(Attributes.MAX_HEALTH);
             if (maxHealth != null && maxHealth.getValue() - 2 > 0) {
@@ -79,15 +83,28 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
 
     @Override
     public void onUseTick(Level level, LivingEntity livingEntity, ItemStack stack, int remainingUseDuration) {
+        super.onUseTick(level, livingEntity, stack, remainingUseDuration);
         stack.set(ModDataComponentTypes.IS_USING, true);
         useDuration = getUseDuration(stack, livingEntity) - remainingUseDuration;
-        super.onUseTick(level, livingEntity, stack, remainingUseDuration);
+
+        if (level.isClientSide()) return;
+        // TODO: Add heart beat sound with some other vfx like magic
+        // TODO: Adjust animation speed to first beats
+        if (useDuration % 10 == 0) {
+            number_of_plays += 1;
+            Vec3 pos = livingEntity.position();
+            ServerLevel serverLevel = (ServerLevel) level;
+            Vfx.light(serverLevel, pos, 0x6f1912, 3.5f, 30);
+            if (number_of_plays <= 1) return;
+            Vfx.shake(serverLevel, pos, 0.1f * number_of_plays, 10);
+        }
     }
 
     @Override
     public boolean useOnRelease(ItemStack stack) {
         stack.set(ModDataComponentTypes.IS_USING, false);
         useDuration = 0;
+        number_of_plays = 0;
         return super.useOnRelease(stack);
     }
 

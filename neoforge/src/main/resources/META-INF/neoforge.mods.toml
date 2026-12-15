@@ -42,6 +42,18 @@ versionRange = "[${yacl_version}-neoforge,)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.${mod_id}]]
+modId = "geckolib"
+type="required" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+versionRange = "[${geckolib_version},)"
+ordering = "NONE"
+side = "BOTH"
+[[dependencies.${mod_id}]]
+modId = "cascade"
+type="required" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
+versionRange = "[${cascade_version},)"
+ordering = "NONE"
+side = "BOTH"
+[[dependencies.${mod_id}]]
 modId = "apotheosis"
 type="discouraged" #mandatory (Can be one of "required", "optional", "incompatible" or "discouraged")
 ordering = "NONE"

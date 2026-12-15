@@ -46,6 +46,10 @@ repositories {
         url "https://cursemaven.com"
     }
     maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+    }
+    maven {
         name = "Xander Maven"
         url = "https://maven.isxander.dev/releases"
     }
@@ -123,6 +127,8 @@ processResources {
             'issues'                       : issues,
             'patchouli_version'            : patchouli_version,
             'yacl_version'                 : yacl_version,
+            'geckolib_version'             : geckolib_version,
+            'cascade_version'              : cascade_version
     ]
 
     filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {

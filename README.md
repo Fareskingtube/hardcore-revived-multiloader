@@ -80,11 +80,13 @@ These are mods you must have in your `mods/` folder for the mod to work correctl
 [//]: # (TODO: Add diffrent links based on the platform)
 
 * [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api/)
-  Version [0.116.12+1.21.1](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8073321) or higher. **(Fabric)**
+  Version [0.116.19+1.21.1](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/10034317) or higher. **(Fabric)**
 * [Patchouli](https://modrinth.com/mod/patchouli/versions)
   Version [1.21.1-93](https://www.curseforge.com/minecraft/mc-mods/patchouli-fabric/files/7730941) or higher.
 * [YACL](https://modrinth.com/mod/yacl)
-  Version [3.8.1](https://www.curseforge.com/minecraft/mc-mods/yacl/files/7437855) or higher.
+  Version [3.8.2](https://www.curseforge.com/minecraft/mc-mods/yacl/files/7437855) or higher.
+* [Geckolib](https://modrinth.com/mod/geckolib) Version [4.9.6](https://modrinth.com/mod/geckolib/version/4.9.6) or higher
+* [Cascade](https://modrinth.com/mod/cascademc) Version [1.0.0+1.21.1](https://modrinth.com/mod/cascademc/version/fabric_1.0.0+1.21.1) or higher
 
 ## Integration
 

@@ -10,6 +10,8 @@ dependencies {
     implementation("dev.isxander:yet-another-config-lib:${yacl_version}-neoforge")
     // GeckoLib. Used for item animations
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    // Cascade. For VFX
+    implementation "maven.modrinth:cascademc:neoforge_${cascade_version}+${minecraft_version}"
 }
 
 neoForge {

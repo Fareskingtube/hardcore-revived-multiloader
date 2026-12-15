@@ -44,7 +44,9 @@
     "minecraft": "${minecraft_version}",
     "java": ">=${java_version}",
     "patchouli": ">=${patchouli_version}-FABRIC",
-    "yet_another_config_lib_v3": ">=${yacl_version}-fabric"
+    "yet_another_config_lib_v3": ">=${yacl_version}-fabric",
+    "geckolib": ">=${geckolib_version}",
+    "cascade": ">=${cascade_version}"
   },
   "suggests": {
     "another-mod": "*"
