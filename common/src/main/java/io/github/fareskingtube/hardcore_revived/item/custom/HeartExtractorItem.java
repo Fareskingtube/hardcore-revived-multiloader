@@ -96,6 +96,7 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
         useDuration = getUseDuration(stack, livingEntity) - remainingUseDuration;
 
         if (level.isClientSide()) return;
+
         // TODO: Add heart beat sound with some other vfx like magic
         // Playing VFX while extraction is happening
         if (useDuration % 10 == 0) {

@@ -21,6 +21,8 @@ public class ClientConfig {
     public boolean isApplyDarkening = true;
     @SerialEntry(value = "applyBlur", comment = "Whether the player selection screen has a blur on the background\nDefault: true")
     public boolean isApplyBlur = true;
+    @SerialEntry(value = "applyBoom", comment = "Applies bloom to the vfx (makes them softer at edges)\nDefault: true")
+    public boolean isApplyBloom = true;
 
     public static void save() {
         HANDLER.save();

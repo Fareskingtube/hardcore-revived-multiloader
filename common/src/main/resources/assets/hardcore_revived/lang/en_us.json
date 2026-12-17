@@ -8,11 +8,14 @@
 
   "config.hardcore_revived.group.player_selection_screen": "Player Selection Screen",
   "config.hardcore_revived.group.description.player_selection_screen": "The screen that appears when using the hardcore heart",
+  "config.hardcore_revived.group.vfx": "VFX",
 
   "config.hardcore_revived.option.apply_darkening": "Background Darkening",
   "config.hardcore_revived.option.description.apply_darkening": "Whether the player selection screen has a dark transparent background",
   "config.hardcore_revived.option.apply_blur": "Background Blur",
   "config.hardcore_revived.option.description.apply_blur": "Whether the player selection screen has a blur on the background",
+  "config.hardcore_revived.option.apply_boom": "VFX Bloom",
+  "config.hardcore_revived.option.description.apply_boom": "Applies bloom to the vfx (makes them softer at edges)",
 
   "config.hardcore_revived.group.items": "Items",
   "config.hardcore_revived.group.world": "World",
