@@ -144,9 +144,6 @@ The following assets were "borrowed" from the following sources:
 * **Heart Injector** texture was taken
   from [RFTools](https://github.com/McJtyMods/RFTools/blob/1.12/src/main/resources/assets/rftools/textures/items/syringeitem0.png)
   under the [MIT License](https://github.com/McJtyMods/RFTools/blob/1.12/LICENSE.md).
-* **Heart Extractor** texture was taken
-  from [Chest Transporter](https://github.com/cubex2/chesttransporter/blob/master/src/main/resources/assets/chesttransporter/textures/items/ct_wood.png)
-  under the [GPL-3.0 License](https://github.com/cubex2/chesttransporter/blob/master/LICENSE)
 
 The assets above are temporary and for testing proposes only.
 

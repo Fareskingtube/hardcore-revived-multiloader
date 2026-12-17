@@ -15,7 +15,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -54,9 +53,11 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
             AttributeInstance maxHealth = user.getAttribute(Attributes.MAX_HEALTH);
             if (maxHealth != null && maxHealth.getValue() - 2 > 0) {
                 maxHealth.setBaseValue(maxHealth.getValue() - 2);
-                stack.hurtAndBreak(1, ((ServerLevel) world), ((ServerPlayer) user),
-                        item -> user.onEquippedItemBroken(item, EquipmentSlot.MAINHAND));
-                ((ServerPlayer) user).addItem(ModItems.HARDCORE_HEART.getDefaultInstance());
+                ItemStack toGive = ModItems.HARDCORE_HEART.getDefaultInstance().copy();
+                ((ServerPlayer) user).addItem(toGive);
+                if (!toGive.isEmpty()) {
+                    ((ServerPlayer) user).drop(ModItems.HARDCORE_HEART.getDefaultInstance(), false);
+                }
             }
         }
         return stack;
@@ -99,7 +100,7 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
 
         // TODO: Add heart beat sound with some other vfx like magic
         // Playing VFX while extraction is happening
-        if (useDuration % 10 == 0) {
+        if (useDuration > 0 && useDuration % 10 == 0) {
             number_of_plays += 1;
             Vec3 pos = livingEntity.position();
             Vec3 eyePos = livingEntity.getEyePosition();
