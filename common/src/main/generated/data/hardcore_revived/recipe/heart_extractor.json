@@ -2,14 +2,37 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "item": "minecraft:stick"
+    "B": {
+      "item": "hardcore_revived:blood"
+    },
+    "D": [
+      {
+        "item": "minecraft:deepslate"
+      },
+      {
+        "item": "minecraft:cobbled_deepslate"
+      },
+      {
+        "item": "minecraft:polished_deepslate"
+      },
+      {
+        "item": "minecraft:deepslate_tiles"
+      },
+      {
+        "item": "minecraft:deepslate_bricks"
+      },
+      {
+        "item": "minecraft:chiseled_deepslate"
+      }
+    ],
+    "G": {
+      "item": "minecraft:gold_ingot"
     }
   },
   "pattern": [
-    "S S",
-    "SSS",
-    " S "
+    "BD ",
+    "DG ",
+    "  D"
   ],
   "result": {
     "count": 1,

@@ -22,6 +22,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         super(output, registriesFuture);
     }
 
+    Ingredient deepslateFamily = Ingredient.of(Items.DEEPSLATE, Items.COBBLED_DEEPSLATE, Items.POLISHED_DEEPSLATE,
+            Items.DEEPSLATE_TILES, Items.DEEPSLATE_BRICKS, Items.CHISELED_DEEPSLATE);
+
     @Override
     public void buildRecipes(RecipeOutput exporter) {
         // Revival Altar Recipe
@@ -44,10 +47,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .save(exporter);
         // Heart Extractor recipe (temporary)
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.HEART_EXTRACTOR)
-                .pattern("S S")
-                .pattern("SSS")
-                .pattern(" S ")
-                .define('S', Items.STICK)
+                .pattern("BD ")
+                .pattern("DG ")
+                .pattern("  D")
+                .define('D', deepslateFamily)
+                .define('B', ModItems.BLOOD)
+                .define('G', Items.GOLD_INGOT)
                 .unlockedBy(getHasName(Items.STICK), has(ModItems.HEART_EXTRACTOR))
                 .save(exporter);
 
@@ -81,9 +86,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .requires(ModItems.BINDING_TABLET)
                 .unlockedBy(getHasName(ModItems.BINDING_TABLET), has(ModItems.BINDING_TABLET))
                 .save(exporter, ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "binding_tablet_reset"));
-
-        Ingredient deepslateFamily = Ingredient.of(Items.DEEPSLATE, Items.COBBLED_DEEPSLATE, Items.POLISHED_DEEPSLATE,
-                Items.DEEPSLATE_TILES, Items.DEEPSLATE_BRICKS, Items.CHISELED_DEEPSLATE);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.BINDING_TABLET)
                 .pattern("DDD")
