@@ -6,9 +6,9 @@ import io.github.fareskingtube.hardcore_revived.component.ModDataComponentTypes;
 import io.github.fareskingtube.hardcore_revived.item.custom.HardcoreHeartItem;
 import io.github.fareskingtube.hardcore_revived.network.packet.PlayerSelectionPayloadC2S;
 import io.github.fareskingtube.hardcore_revived.persistent.DeadPlayersState;
+import io.github.fareskingtube.hardcore_revived.sounds.ModSounds;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -40,6 +40,6 @@ public class ServerBoundPackets {
         ItemStack stack = player.getItemInHand(targetHand);
 
         stack.set(ModDataComponentTypes.SELECTED_PLAYER, trustedProfile);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 1f, 1f);
+        player.level().playSound(null, player.blockPosition(), ModSounds.BIND, SoundSource.PLAYERS, 1F, 1F);
     }
 }

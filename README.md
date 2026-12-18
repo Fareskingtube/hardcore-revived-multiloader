@@ -147,12 +147,25 @@ The following assets were "borrowed" from the following sources:
 
 The assets above are temporary and for testing proposes only.
 
+### Textures
+
 * **Blood Block** texture was taken and scaled up
   from [unused-textures](https://github.com/malcolmriley/unused-textures/blob/master/blocks/cheese_waxed_bottom.png)
   under the [CC-BY-4.0 License](https://github.com/malcolmriley/unused-textures/blob/master/LICENSE) (Also used for
   the altar)
 
-Any other assets were made entirely by the [authors](#authors).
+### Sounds
+
+* **Bass** sound was taken and cropped from [
+  waveplaySFX](https://freesound.org/people/waveplaySFX/sounds/243034/) under the [CC0-1.0 License](https://creativecommons.org/publicdomain/zero/1.0/)
+* **Bind** sound was taken and cropped from [mikiko850](https://freesound.org/people/mikiko850/sounds/848208/) under the [CC-BY-4.0 License](https://creativecommons.org/licenses/by/4.0/)
+* **Heart Beat** sound was taken from [deleted_user_389799](https://freesound.org/people/deleted_user_389799/sounds/64080/) under the [CC-BY-3.0 License](https://creativecommons.org/licenses/by/3.0/)
+* **Laser** sound was taken and cropped from [CAT-FOX_ALEX](https://freesound.org/people/CAT-FOX_ALEX/sounds/871781/) under the [CC0-1.0 License](https://creativecommons.org/publicdomain/zero/1.0/)
+* **Punch** sound was taken from [
+  EminYILDIRIM](https://freesound.org/people/EminYILDIRIM/sounds/541478/) under the [CC-BY-4.0
+  License](https://creativecommons.org/licenses/by/4.0/)
+
+Most other assets were made entirely by the [authors](#authors).
 
 # Modpack Policy
 

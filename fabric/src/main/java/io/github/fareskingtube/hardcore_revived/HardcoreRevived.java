@@ -10,6 +10,7 @@ import io.github.fareskingtube.hardcore_revived.item.ModItems;
 import io.github.fareskingtube.hardcore_revived.loot.ModLootTablesModifiers;
 import io.github.fareskingtube.hardcore_revived.multiblock.ModMultiblocks;
 import io.github.fareskingtube.hardcore_revived.network.ModPackets;
+import io.github.fareskingtube.hardcore_revived.sounds.ModSounds;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
@@ -44,6 +45,7 @@ public class HardcoreRevived implements ModInitializer {
         bind(BuiltInRegistries.CREATIVE_MODE_TAB, ModCreativeTabs::registerModCreativeTabs);
         bind(BuiltInRegistries.DATA_COMPONENT_TYPE, ModDataComponentTypes::registerDataComponentTypes);
         bind(BuiltInRegistries.BLOCK_ENTITY_TYPE, ModBlockEntities::registerBlockEntities);
+        bind(BuiltInRegistries.SOUND_EVENT, ModSounds::registerModSounds);
 
         ModPackets.registerPackets();
 

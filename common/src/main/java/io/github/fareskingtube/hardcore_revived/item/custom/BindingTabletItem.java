@@ -3,10 +3,10 @@ package io.github.fareskingtube.hardcore_revived.item.custom;
 import com.mojang.authlib.GameProfile;
 import io.github.fareskingtube.hardcore_revived.Constants;
 import io.github.fareskingtube.hardcore_revived.component.ModDataComponentTypes;
+import io.github.fareskingtube.hardcore_revived.sounds.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -34,7 +34,7 @@ public class BindingTabletItem extends Item {
         }
 
         stack.set(ModDataComponentTypes.SELECTED_PLAYER, new GameProfile(player.getUUID(), player.getName().getString()));
-        level.playSound(player, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1F, 1F);
+        level.playSound(player, player.blockPosition(), ModSounds.BIND, SoundSource.PLAYERS, 1F, 0.6F);
         return InteractionResultHolder.success(stack);
     }
 

@@ -10,6 +10,7 @@ import io.github.fareskingtube.hardcore_revived.item.ModCreativeTabs;
 import io.github.fareskingtube.hardcore_revived.item.ModItems;
 import io.github.fareskingtube.hardcore_revived.loot.ModLootTablesModifiers;
 import io.github.fareskingtube.hardcore_revived.multiblock.ModMultiblocks;
+import io.github.fareskingtube.hardcore_revived.sounds.ModSounds;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -55,6 +56,7 @@ public class HardcoreRevived {
         bind(Registries.CREATIVE_MODE_TAB, ModCreativeTabs::registerModCreativeTabs);
         bind(Registries.DATA_COMPONENT_TYPE, ModDataComponentTypes::registerDataComponentTypes);
         bind(Registries.BLOCK_ENTITY_TYPE, ModBlockEntities::registerBlockEntities);
+        bind(Registries.SOUND_EVENT, ModSounds::registerModSounds);
 
         eventBus.addListener((FMLCommonSetupEvent event) -> ModMultiblocks.registerModMultiBlocks());
 

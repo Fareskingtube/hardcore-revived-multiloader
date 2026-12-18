@@ -57,6 +57,12 @@
   "block.hardcore_revived.blood_block": "Blood Block",
   "block.hardcore_revived.dead_man_switch": "Dead Man Switch",
 
-  "itemGroup.hardcore_revived.hardcore_revived_group": "Hardcore Revived"
+  "itemGroup.hardcore_revived.hardcore_revived_group": "Hardcore Revived",
+
+  "sounds.harcore_revived.bass": "Rumble",
+  "sounds.harcore_revived.bind": "Bind",
+  "sounds.harcore_revived.heart_beat": "Heart Beat",
+  "sounds.harcore_revived.laser": "Laser Strike",
+  "sounds.harcore_revived.punch": "Air Punch"
 
 }

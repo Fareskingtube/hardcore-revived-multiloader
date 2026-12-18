@@ -7,6 +7,7 @@ import dev.chocoboy.cascade.engine.tween.Easings;
 import io.github.fareskingtube.hardcore_revived.component.ModDataComponentTypes;
 import io.github.fareskingtube.hardcore_revived.item.ModItems;
 import io.github.fareskingtube.hardcore_revived.item.client.HeartExtractorRenderer;
+import io.github.fareskingtube.hardcore_revived.sounds.ModSounds;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -49,6 +50,12 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
         stack.set(ModDataComponentTypes.IS_USING, false);
         useDuration = 0;
         number_of_plays = 0;
+        world.playSound(user, user.blockPosition(), ModSounds.BIND, SoundSource.PLAYERS,
+                1.5F,
+                1.7F);
+        world.playSound(user, user.blockPosition(), ModSounds.PUNCH, SoundSource.PLAYERS,
+                2F,
+                1F);
         if (!world.isClientSide()) {
             AttributeInstance maxHealth = user.getAttribute(Attributes.MAX_HEALTH);
             if (maxHealth != null && maxHealth.getValue() - 2 > 0) {
@@ -96,15 +103,36 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
         stack.set(ModDataComponentTypes.IS_USING, true);
         useDuration = getUseDuration(stack, livingEntity) - remainingUseDuration;
 
-        if (level.isClientSide()) return;
+        if (useDuration > 0 && useDuration % 10 == 0) {
 
-        // TODO: Add heart beat sound with some other vfx like magic
+            level.playSound(livingEntity, livingEntity.blockPosition(), ModSounds.HEART_BEAT, SoundSource.PLAYERS,
+                    Math.min(0.2F + (0.1F * number_of_plays), 3),
+                    Math.min(0.5F + (0.05F * number_of_plays), 4F));
+
+            if (!(number_of_plays + 1 <= 1)) {
+                level.playSound(livingEntity, livingEntity.blockPosition(), ModSounds.BASS, SoundSource.PLAYERS,
+                        Math.max((0.03F * number_of_plays) - 0.05F, 0),
+                        Math.min(0.5F + (0.05F * number_of_plays), 4F));
+            }
+
+            if (!(number_of_plays + 1 <= 4)) {
+                level.playSound(livingEntity, livingEntity.blockPosition(), ModSounds.LASER, SoundSource.PLAYERS,
+                        Math.max((0.03F * number_of_plays) - 0.05F, 0),
+                        Math.min(0.5F + (0.05F * number_of_plays), 4F));
+            }
+        }
+
+        if (level.isClientSide()) return;
         // Playing VFX while extraction is happening
         if (useDuration > 0 && useDuration % 10 == 0) {
             number_of_plays += 1;
             Vec3 pos = livingEntity.position();
             Vec3 eyePos = livingEntity.getEyePosition();
             ServerLevel serverLevel = (ServerLevel) level;
+
+            // level.playSound(livingEntity, livingEntity.blockPosition(), ModSounds.HEART_BEAT, SoundSource.PLAYERS,
+            //         Math.min(0.2F * number_of_plays, 3),
+            //         Math.min(0.5F + (0.2F * number_of_plays), 2F));
 
             // Circle around the player
             Vfx.light(serverLevel, pos, 0x6f1912, 3.5f, 30);

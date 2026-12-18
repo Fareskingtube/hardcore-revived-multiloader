@@ -10,6 +10,7 @@ import io.github.fareskingtube.hardcore_revived.multiblock.ModMultiblocks;
 import io.github.fareskingtube.hardcore_revived.persistent.DeadPlayersState;
 import io.github.fareskingtube.hardcore_revived.persistent.QueuedPlayer;
 import io.github.fareskingtube.hardcore_revived.persistent.RevivalQueueState;
+import io.github.fareskingtube.hardcore_revived.sounds.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -76,7 +77,7 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
         if (this.ticks++ % 20 == 0) {
             boolean currentIsMultiblock = isMultiblock(world, this.getBlockPos());
             if (this.isMultiblock && !currentIsMultiblock) {
-                world.playSound(null, this.worldPosition, SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 1F, 1F);
+                world.playSound(null, this.worldPosition, ModSounds.PUNCH, SoundSource.BLOCKS, 1F, 1F);
                 this.removeQueuedPlayer();
             }
             this.isMultiblock = currentIsMultiblock;
@@ -250,7 +251,7 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
         boolean validateMultiblock = ModMultiblocks.REVIVAL_ALTAR_MULTIBLOCK.validate(world, pos.below(), Rotation.NONE);
 
         if (!this.isMultiblock && validateMultiblock) {
-            world.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1F, 1F);
+            world.playSound(null, pos, ModSounds.BIND, SoundSource.BLOCKS, 1F, 1F);
         }
 
         return validateMultiblock;

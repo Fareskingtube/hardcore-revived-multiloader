@@ -1,0 +1,32 @@
+{
+  "bass": {
+    "subtitle": "sounds.harcore_revived.bass",
+    "sounds": [
+      "hardcore_revived:bass"
+    ]
+  },
+  "bind": {
+    "subtitle": "sounds.harcore_revived.bind",
+    "sounds": [
+      "hardcore_revived:bind"
+    ]
+  },
+  "heart_beat": {
+    "subtitle": "sounds.harcore_revived.heart_beat",
+    "sounds": [
+      "hardcore_revived:heart_beat"
+    ]
+  },
+  "laser": {
+    "subtitle": "sounds.harcore_revived.laser",
+    "sounds": [
+      "hardcore_revived:laser"
+    ]
+  },
+  "punch": {
+    "subtitle": "sounds.harcore_revived.punch",
+    "sounds": [
+      "hardcore_revived:punch"
+    ]
+  }
+}

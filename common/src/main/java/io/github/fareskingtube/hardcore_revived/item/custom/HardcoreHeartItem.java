@@ -32,26 +32,6 @@ public class HardcoreHeartItem extends HoldActivateItem {
         if (server != null && !world.isClientSide && user instanceof ServerPlayer player) {
             /* Gets the list of Players from Persistent Data and sends a Packet to the Client with the list of the dead players */
             Services.PLATFORM.sendPacketS2C(player, new DeadPlayersPayloadS2C(DeadPlayersState.get(server).getDeadPlayers()));
-            // TODO: Delete this after testing
-            // GameProfile profile = new GameProfile(player.getUuid(), player.getNameForScoreboard());
-            // ServerPlayNetworking.send(player, new DeadPlayersPayloadS2C(List.of(
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile,
-            //         profile)));
         }
         return stack;
     }
