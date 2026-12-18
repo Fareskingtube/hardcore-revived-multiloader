@@ -26,6 +26,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
@@ -43,6 +44,8 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
 
     public HeartExtractorItem(Properties settings) {
         super(settings, 220);
+
+        SingletonGeoAnimatable.registerSyncedAnimatable(this);
     }
 
     @Override
@@ -50,6 +53,9 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
         stack.set(ModDataComponentTypes.IS_USING, false);
         useDuration = 0;
         number_of_plays = 0;
+        if (world instanceof ServerLevel serverLevel) {
+            stopTriggeredAnim(user, GeoItem.getOrAssignId(stack, serverLevel), "idle/extract", "extract");
+        }
         world.playSound(user, user.blockPosition(), ModSounds.BIND, SoundSource.PLAYERS,
                 1.5F,
                 1.7F);
@@ -73,6 +79,9 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
         ItemStack itemStack = user.getItemInHand(hand);
+        if (world instanceof ServerLevel serverLevel) {
+            triggerAnim(user, GeoItem.getOrAssignId(itemStack, serverLevel), "idle/extract", "extract");
+        }
         AttributeInstance maxHealth = user.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null && maxHealth.getValue() - 2 > 0) {
             if (getUseDuration(itemStack, user) <= 0) {
@@ -196,23 +205,22 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
     }
 
     @Override
-    public boolean useOnRelease(ItemStack stack) {
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
         stack.set(ModDataComponentTypes.IS_USING, false);
         useDuration = 0;
         number_of_plays = 0;
-        return super.useOnRelease(stack);
+        if (level instanceof ServerLevel serverLevel) {
+            stopTriggeredAnim(livingEntity, GeoItem.getOrAssignId(stack, serverLevel), "idle/extract", "extract");
+        }
+        super.releaseUsing(stack, level, livingEntity, timeCharged);
     }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "idle/extract", 0, state -> {
-            if (this.useDuration > 0) {
-                return state.setAndContinue(RawAnimation.begin().then("extract",
-                        Animation.LoopType.DEFAULT));
-            }
-            return state.setAndContinue(RawAnimation.begin().then("idle",
-                    Animation.LoopType.LOOP));
-        }));
+        controllers.add(new AnimationController<>(this, "idle/extract", 0, state ->
+                state.setAndContinue(RawAnimation.begin().thenLoop("idle")))
+                .triggerableAnim("extract",
+                        RawAnimation.begin().then("extract", Animation.LoopType.HOLD_ON_LAST_FRAME)));
     }
 
     @Override

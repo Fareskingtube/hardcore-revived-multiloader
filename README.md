@@ -139,14 +139,6 @@ The **known** places where generative was used to write code:
 
 ## Assets
 
-The following assets were "borrowed" from the following sources:
-
-* **Heart Injector** texture was taken
-  from [RFTools](https://github.com/McJtyMods/RFTools/blob/1.12/src/main/resources/assets/rftools/textures/items/syringeitem0.png)
-  under the [MIT License](https://github.com/McJtyMods/RFTools/blob/1.12/LICENSE.md).
-
-The assets above are temporary and for testing proposes only.
-
 ### Textures
 
 * **Blood Block** texture was taken and scaled up

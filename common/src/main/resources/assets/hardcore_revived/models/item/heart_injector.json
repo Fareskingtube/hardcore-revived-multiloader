@@ -1,7 +1,108 @@
 {
-  "parent": "minecraft:item/generated",
+  "credit": "Made with Blockbench",
+  "parent": "builtin/entity",
+  "texture_size": [
+    64,
+    64
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        -83.5,
+        -16.8,
+        -44.8
+      ],
+      "translation": [
+        -6,
+        -1.5,
+        7.5
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -83.5,
+        -16.8,
+        -44.8
+      ],
+      "translation": [
+        -6,
+        -1.5,
+        7.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -90,
+        -45,
+        -65
+      ],
+      "translation": [
+        0.6,
+        -3.8,
+        1.13
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -90,
+        -45,
+        -65
+      ],
+      "translation": [
+        0.63,
+        -3.8,
+        1.13
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        -45
+      ],
+      "translation": [
+        -5,
+        -6.5,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "translation": [
+        6.75,
+        -7,
+        0
+      ]
+    }
+  },
   "textures": {
-    "layer0": "hardcore_revived:item/heart_injector_empty"
+    "particle": "hardcore_revived:item/heart_injector"
   },
   "overrides": [
     {
