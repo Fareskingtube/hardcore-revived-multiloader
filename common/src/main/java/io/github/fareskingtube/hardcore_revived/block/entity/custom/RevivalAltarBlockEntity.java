@@ -257,6 +257,13 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
         return validateMultiblock;
     }
 
+    public void placeMultiblock(Player player, Level level) {
+
+        if (player.isCreative() && !this.isMultiblock(level, this.getBlockPos())) {
+            ModMultiblocks.REVIVAL_ALTAR_MULTIBLOCK.place(level, this.getBlockPos().below(), Rotation.NONE);
+        }
+    }
+
     public boolean getIsMultiblock() {
         return isMultiblock;
     }

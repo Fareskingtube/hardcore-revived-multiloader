@@ -139,6 +139,10 @@ public class RevivalAltarBlock extends BaseEntityBlock implements EntityBlock {
                 }
 
                 return ItemInteractionResult.SUCCESS;
+            } else if (stack.isEmpty() && revivalAltarBlockEntity.isEmpty() && player.isShiftKeyDown() && player.isCreative()) {
+                if (player.isCreative() && player.isCrouching()) {
+                    revivalAltarBlockEntity.placeMultiblock(player, world);
+                }
             } else {
                 return ItemInteractionResult.FAIL;
             }
