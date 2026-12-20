@@ -104,6 +104,9 @@ public class RevivalAltarBlock extends BaseEntityBlock implements EntityBlock {
             if (blockEntity instanceof RevivalAltarBlockEntity revivalAltarBlockEntity) {
                 Containers.dropContents(world, pos, (revivalAltarBlockEntity));
                 world.updateNeighbourForOutputSignal(pos, this);
+                if (revivalAltarBlockEntity.isCrafting()) {
+                    revivalAltarBlockEntity.stopCraft();
+                }
                 revivalAltarBlockEntity.removeQueuedPlayer();
             }
             super.onRemove(state, world, pos, newState, moved);
@@ -135,6 +138,9 @@ public class RevivalAltarBlock extends BaseEntityBlock implements EntityBlock {
                     revivalAltarBlockEntity.setItem(0, ItemStack.EMPTY);
 
                     revivalAltarBlockEntity.setChanged();
+                    if (revivalAltarBlockEntity.isCrafting()) {
+                        revivalAltarBlockEntity.stopCraft();
+                    }
                     revivalAltarBlockEntity.removeQueuedPlayer();
                 }
 

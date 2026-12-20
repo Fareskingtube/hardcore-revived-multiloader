@@ -39,6 +39,7 @@ public class EventHelpers {
         }
     }
 
+    // On player death
     public static void handelDeath(Entity livingEntity, DamageSource damageSource) {
         if (livingEntity instanceof ServerPlayer player) {
             MinecraftServer server = player.getServer();
@@ -109,7 +110,8 @@ public class EventHelpers {
         if (world == null) return;
         if (world.getBlockEntity(queuedPlayer.pos()) instanceof RevivalAltarBlockEntity revivalAltarBlockEntity) {
             if (revivalAltarBlockEntity.isMultiblock(world, revivalAltarBlockEntity.getBlockPos())) {
-                revivalAltarBlockEntity.revivePlayer();
+                // Starts a revive but with style
+                revivalAltarBlockEntity.startCraft();
             } else {
                 state.removeQueuedPlayer(queuedPlayer.pos(), queuedPlayer.world());
             }

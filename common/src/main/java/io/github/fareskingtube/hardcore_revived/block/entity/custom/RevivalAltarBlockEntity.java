@@ -29,6 +29,7 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
@@ -44,6 +45,7 @@ import java.util.List;
 
 public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedInventory, TickableBlockEntity {
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(1, ItemStack.EMPTY);
+    public static final int MAX_CRAFT_TIME = 180;
     private boolean isMultiblock = false;
     private int ticks = 0;
     private float prevRotation = 0;
@@ -51,9 +53,38 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
     private float prevHeight = 0.0F;
     private float height = 0.0F;
     private boolean heightBobUp = true;
+    protected final ContainerData containerData;
+    private boolean isCrafting = false;
+    private int craftingDuration = 0;
+    private int prevCraftingDuration = 0;
 
     public RevivalAltarBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.REVIVAL_ALTAR_BE, pos, state);
+
+        this.containerData = new ContainerData() {
+            @Override
+            public int get(int i) {
+                return switch (i) {
+                    case 0 -> RevivalAltarBlockEntity.this.isCrafting ? 1 : 0;
+                    case 1 -> RevivalAltarBlockEntity.this.craftingDuration;
+                    default -> 0;
+                };
+            }
+
+            @Override
+            public void set(int i, int value) {
+                switch (i) {
+                    case 0 -> RevivalAltarBlockEntity.this.isCrafting = value != 0;
+                    case 1 -> RevivalAltarBlockEntity.this.craftingDuration = value;
+                }
+            }
+
+            @Override
+            public int getCount() {
+                return 2;
+            }
+        };
+
     }
 
 
@@ -64,6 +95,22 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
         this.rotation = this.rotation + 5f % 360f;
         this.prevHeight = this.height;
 
+        Level world = this.getLevel();
+
+        if (isCrafting()) {
+            increaseCraftDuration();
+            if (!world.isClientSide()) {
+                setChanged();
+                if (hacCraftFinished()) {
+                    stopCraft();
+                    revivePlayer();
+                }
+            }
+        } else if (!world.isClientSide()) {
+            stopCraft();
+        }
+
+
         if (this.height >= 0.3f) {
             this.heightBobUp = false;
         } else if (this.height <= 0) {
@@ -72,7 +119,6 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
 
         this.height += this.heightBobUp ? 0.005f : -0.005f;
 
-        Level world = this.getLevel();
 
         if (this.ticks++ % 20 == 0) {
             boolean currentIsMultiblock = isMultiblock(world, this.getBlockPos());
@@ -187,7 +233,6 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
         }
     }
 
-    // TODO: Make revive player start a craft
     public void revivePlayer() {
         Level world = this.getLevel();
 
@@ -242,6 +287,44 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
         }
     }
 
+    public void increaseCraftDuration() {
+        this.prevCraftingDuration = this.craftingDuration;
+        this.craftingDuration++;
+    }
+
+    public void startCraft() {
+        if (level == null || level.isClientSide || isCrafting) return;
+        this.isCrafting = true;
+        this.craftingDuration = 0;
+        this.prevCraftingDuration = 0;
+        syncToClient();
+    }
+
+    public void stopCraft() {
+        if (!isCrafting && craftingDuration == 0) return;
+        this.craftingDuration = 0;
+        this.prevCraftingDuration = 0;
+        this.isCrafting = false;
+        syncToClient();
+    }
+
+    public int getCraftDuration() {
+        return this.craftingDuration;
+    }
+
+    public int getPrevCraftingDuration() {
+        return this.prevCraftingDuration;
+    }
+
+    public boolean isCrafting() {
+        return this.isCrafting;
+    }
+
+    public boolean hacCraftFinished() {
+        return this.craftingDuration >= MAX_CRAFT_TIME;
+    }
+
+
     @Override
     public NonNullList<ItemStack> getItems() {
         return inventory;
@@ -280,7 +363,9 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
 
         RevivalQueueState.get(server).addQueuedPlayer(new QueuedPlayer(player, this.getBlockPos(), this.level.dimension()));
 
-        revivePlayer();
+        if (server.getPlayerList().getPlayer(player.getId()) != null) {
+            startCraft();
+        }
     }
 
     public void removeQueuedPlayer() {
@@ -313,12 +398,27 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
         return entity.getPrevHeight() + delta * tickDelta;
     }
 
+    public float getRenderCraftDuration(RevivalAltarBlockEntity entity, float tickDelta) {
+        if (!isCrafting()) return 0;
+
+        float delta = entity.getCraftDuration() - entity.getPrevCraftingDuration();
+
+        return entity.getPrevCraftingDuration() + delta * tickDelta;
+    }
+
 
     public float getRenderingRotation(RevivalAltarBlockEntity entity, float tickDelta) {
         float delta = entity.getRotation() - entity.getPrevRotation();
         if (delta < -180) delta += 360; // Triggers every rotation
         if (delta > 180) delta -= 360;
         return entity.getPrevRotation() + delta * tickDelta;
+    }
+
+    private void syncToClient() {
+        setChanged();
+        if (level != null && !level.isClientSide) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
+        }
     }
 
     @Override
@@ -343,6 +443,8 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
     protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
         super.saveAdditional(nbt, registryLookup);
 
+        nbt.putBoolean("isCrafting", isCrafting);
+        nbt.putInt("craftDuration", craftingDuration);
         nbt.putInt("ticks", this.ticks);
         nbt.putBoolean("isMultiBlock", this.isMultiblock);
         ContainerHelper.saveAllItems(nbt, inventory, registryLookup);
@@ -352,6 +454,8 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
     protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
         super.loadAdditional(nbt, registryLookup);
 
+        this.isCrafting = nbt.getBoolean("isCrafting");
+        this.craftingDuration = nbt.getInt("craftDuration");
         this.ticks = nbt.getInt("ticks");
         this.isMultiblock = nbt.getBoolean("isMultiblock");
         inventory.set(0, ItemStack.EMPTY);
