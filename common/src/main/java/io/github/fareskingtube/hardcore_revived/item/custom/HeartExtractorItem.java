@@ -114,6 +114,8 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
 
         if (useDuration > 0 && useDuration % 10 == 0) {
 
+            int number_of_plays = Math.floorDiv(useDuration, 10);
+
             level.playSound(livingEntity, livingEntity.blockPosition(), ModSounds.HEART_BEAT, SoundSource.PLAYERS,
                     Math.min(0.2F + (0.1F * number_of_plays), 3),
                     Math.min(0.5F + (0.05F * number_of_plays), 4F));
@@ -138,10 +140,6 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
             Vec3 pos = livingEntity.position();
             Vec3 eyePos = livingEntity.getEyePosition();
             ServerLevel serverLevel = (ServerLevel) level;
-
-            // level.playSound(livingEntity, livingEntity.blockPosition(), ModSounds.HEART_BEAT, SoundSource.PLAYERS,
-            //         Math.min(0.2F * number_of_plays, 3),
-            //         Math.min(0.5F + (0.2F * number_of_plays), 2F));
 
             // Circle around the player
             Vfx.light(serverLevel, pos, 0x6f1912, 3.5f, 30);
