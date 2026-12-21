@@ -18,13 +18,15 @@ The Revival Altar is the center of this mod it has 2 main functions:
 1. It passively gives you regeneration while within its range.
 2. Allows you to revive your friends by placing a heart in it then getting your dead friend by selecting them with the hardcore heart.
 
+###### The Revival Altar also spawns in caves below y-0.
+
 ## The Altar
 
-https://github.com/user-attachments/assets/8c41ffea-e6d7-4c33-b51b-03afc38852ef
+https://github.com/user-attachments/assets/4d155965-f716-427c-8af3-7927e33f57e3
 
 ## Revival
 
-https://github.com/user-attachments/assets/c0356ec8-9b5f-44b7-9f89-281fc2a50836
+https://github.com/user-attachments/assets/74193836-9006-4522-9c2f-1c08d5c16ea9
 
 ## Hardcore Heart
 
@@ -33,7 +35,7 @@ It can be obtained via **heart extractor** *(Or in ancient city chests)*.
 Once you have a heart it can be reinjected via **Heart Injector**,
 gifted to a friend or thrown into lava.
 
-https://github.com/user-attachments/assets/5c52b20e-a997-4035-bc47-7dd7782cd1ac
+https://github.com/user-attachments/assets/f6c362a6-edc1-451b-9d52-cf05931b5bcc
 
 To select a player using the **Hardcore Heart** Hold _[Right-Click]_ to open the dead player selection screen then select the player you want to revive. The **Hardcore Heart** will show the selected player's name if a player is selected.
 
@@ -136,6 +138,10 @@ The **known** places where generative was used to write code:
    [Itsbluefire_](https://namemc.com/profile/ec20c236-b99c-4d42-a633-dedcc41c4f94) (Builder)
 3. [![](https://minotar.net/helm/33e2ca4f-ba29-4dd3-b9f2-092a8a13ba21/15)](https://namemc.com/profile/33e2ca4f-ba29-4dd3-b9f2-092a8a13ba21)
    [Oddsyy](https://namemc.com/profile/33e2ca4f-ba29-4dd3-b9f2-092a8a13ba21) (Builder)
+4. [![](https://minotar.net/helm/04d46d6a-854f-41e4-b9bb-6e74406d7051/15)](https://namemc.com/profile/kopae.4)
+   [Kopae](https://namemc.com/profile/kopae.4) (Actor for [videos](#the-altar))
+5. [![](https://minotar.net/helm/5b27bded-7d64-450f-a9c6-465c19c29fbf/15)](https://namemc.com/profile/BlindedKun.1)
+   [Blindedkun](https://namemc.com/profile/BlindedKun.1) (Did nothing but had FOMO)
 
 ## Assets
 
