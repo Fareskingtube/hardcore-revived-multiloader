@@ -29,8 +29,9 @@ public class ModItems {
             new BindingTabletItem(new Item.Properties().stacksTo(1)
                     .rarity(Rarity.RARE)));
 
+    // TODO: add diamond butcher knife
     public static final Item BUTCHER_KNIFE = registerItem("butcher_knife", new SwordItem(ModToolMaterials.BUTCHER_KNIFE_MATERIAL, new Item.Properties()
-            .attributes(SwordItem.createAttributes(ModToolMaterials.BUTCHER_KNIFE_MATERIAL, 3, -1.8f))) {
+            .attributes(SwordItem.createAttributes(ModToolMaterials.BUTCHER_KNIFE_MATERIAL, 3, -2f))) {
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
             super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);

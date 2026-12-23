@@ -17,10 +17,14 @@ public class ClientConfig {
                     .setJson5(true)
                     .build())
             .build();
+
     @SerialEntry(value = "applyDarkening", comment = "Whether the player selection screen has a dark background\nDefault: true")
     public boolean isApplyDarkening = true;
     @SerialEntry(value = "applyBlur", comment = "Whether the player selection screen has a blur on the background\nDefault: true")
     public boolean isApplyBlur = true;
+    @SerialEntry(value = "showSelfOnSelection", comment = "You will appear on the player selection screen if you " +
+            "somehow open it after you died\nDefault: true")
+    public boolean showSelfOnSelection = true;
     @SerialEntry(value = "applyBoom", comment = "Applies bloom to the vfx (makes them softer at edges)\nDefault: true")
     public boolean isApplyBloom = true;
 

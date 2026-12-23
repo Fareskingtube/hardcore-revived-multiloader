@@ -34,9 +34,18 @@ public class ConfigUI {
                                         .binding(true, () -> instance.isApplyDarkening, val -> instance.isApplyDarkening = val)
                                         .controller(TickBoxControllerBuilder::create)
                                         .build())
+                                .option(Option.<Boolean>createBuilder()
+                                        .name(ConfigTranslations.getOptionName("show_self_on_selection"))
+                                        .description(OptionDescription.of(ConfigTranslations.getOptionDescription(
+                                                "show_self_on_selection")))
+                                        .binding(true, () -> instance.showSelfOnSelection,
+                                                val -> instance.showSelfOnSelection = val)
+                                        .controller(TickBoxControllerBuilder::create)
+                                        .build())
                                 .build())
                         .group(OptionGroup.createBuilder()
                                 .name(ConfigTranslations.getGroupName("vfx"))
+                                .description(OptionDescription.of(ConfigTranslations.getGroupDescription("vfx")))
                                 .option(Option.<Boolean>createBuilder()
                                         .name(ConfigTranslations.getOptionName("apply_boom"))
                                         .description(OptionDescription.of(ConfigTranslations.getOptionDescription("apply_boom")))

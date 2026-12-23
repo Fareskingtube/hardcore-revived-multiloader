@@ -30,7 +30,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class RevivalAltarBlock extends BaseEntityBlock implements EntityBlock {
-    //    Yes. I know this is horrible code, but I can't find a better way to do it ¯\_(ツ)_/¯
+    // Yes. I know this is horrible code, but I can't find a better way to do it ¯\_(ツ)_/¯
+    // Defining the outline/hitbox of the revival altar
     private static final VoxelShape ALTAR_BASE = Shapes.join(
             Block.box(1, 0, 1, 15, 1, 15),
             Block.box(2, 1, 2, 14, 2, 14),
@@ -71,7 +72,6 @@ public class RevivalAltarBlock extends BaseEntityBlock implements EntityBlock {
     public static final VoxelShape ALTAR_FINAL = Shapes.join(ALTAR_FULL_TOP, ALTAR_CORNERS_HOLLOW, BooleanOp.OR);
 
     public static final MapCodec<RevivalAltarBlock> CODEC = RevivalAltarBlock.simpleCodec(RevivalAltarBlock::new);
-//    private static final Logger log = LoggerFactory.getLogger(RevivalAltarBlock.class);
 
     public RevivalAltarBlock(Properties settings) {
         super(settings);
@@ -97,6 +97,7 @@ public class RevivalAltarBlock extends BaseEntityBlock implements EntityBlock {
         return RenderShape.MODEL;
     }
 
+    // Remove any queued player or craft that's happening when altar is broken
     @Override
     protected void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
         if (state.getBlock() != newState.getBlock()) {
@@ -113,6 +114,7 @@ public class RevivalAltarBlock extends BaseEntityBlock implements EntityBlock {
         }
     }
 
+    // Handling the inventory with placing/removing hearts
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {

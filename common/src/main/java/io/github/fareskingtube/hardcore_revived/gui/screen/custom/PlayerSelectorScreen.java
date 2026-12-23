@@ -138,15 +138,17 @@ public class PlayerSelectorScreen extends Screen {
         return false;
     }
 
+    ClientConfig clientConfig = ClientConfig.HANDLER.instance();
+
     /* Takes the search query and shows matching players */
     private void refreshList(String query) {
         listWidget.clear();
         for (GameProfile p : listedPlayers) {
             String name = p.getName();
             if (query.isEmpty() || name.toLowerCase().contains(query.toLowerCase())) {
+                // if player is you skip the entry unless config is changed
                 boolean isSelf = p.getId().equals(self.getId());
-                // TODO: Uncomment after after testing
-                // if (isSelf) continue;
+                if (!clientConfig.showSelfOnSelection && isSelf) continue;
                 listWidget.addPlayerEntry(p, isSelf, selected -> {
                     onSelect.accept(selected);
                     if (minecraft == null) return;
@@ -296,7 +298,7 @@ public class PlayerSelectorScreen extends Screen {
                     PlayerSkin textures = skinFuture.getNow(
                             Minecraft.getInstance().getSkinManager().getInsecureSkin(profileToRender)
                     );
-                    
+
                     PlayerFaceRenderer.draw(context, textures, headX, headY, headSize);
 
                     /* Draw text */

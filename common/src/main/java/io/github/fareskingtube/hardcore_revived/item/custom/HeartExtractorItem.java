@@ -48,6 +48,7 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
         SingletonGeoAnimatable.registerSyncedAnimatable(this);
     }
 
+    // TODO: add a small "Heart Attack" VFX after extraction
     @Override
     public @NotNull ItemStack finishUsingItem(ItemStack stack, Level world, LivingEntity user) {
         stack.set(ModDataComponentTypes.IS_USING, false);
@@ -112,6 +113,7 @@ public class HeartExtractorItem extends HoldActivateItem implements GeoItem {
         stack.set(ModDataComponentTypes.IS_USING, true);
         useDuration = getUseDuration(stack, livingEntity) - remainingUseDuration;
 
+        // Playing the SFX with the server VFX timing
         if (useDuration > 0 && useDuration % 10 == 0) {
 
             int number_of_plays = Math.floorDiv(useDuration, 10);

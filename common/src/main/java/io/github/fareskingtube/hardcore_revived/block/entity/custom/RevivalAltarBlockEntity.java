@@ -293,7 +293,7 @@ public class RevivalAltarBlockEntity extends BlockEntity implements ImplementedI
     }
 
     public void startCraft() {
-        if (level == null || level.isClientSide || isCrafting) return;
+        if (level == null || level.isClientSide || isCrafting || getItem(0).isEmpty()) return;
         this.isCrafting = true;
         this.craftingDuration = 0;
         this.prevCraftingDuration = 0;

@@ -66,7 +66,6 @@ public class EventHelpers {
         CommonConfig config = CommonConfig.HANDLER.instance();
         if (damageSource.getEntity() instanceof ServerPlayer killer) {
             if (livingEntity instanceof ServerPlayer) {
-                // TODO: Idea: Revive the victim instead of making the killer lose health
                 Level world = livingEntity.level();
                 AttributeInstance maxHealth = killer.getAttribute(Attributes.MAX_HEALTH);
                 if (maxHealth != null && maxHealth.getValue() - 4 > 0) {
@@ -110,6 +109,7 @@ public class EventHelpers {
         if (world == null) return;
         if (world.getBlockEntity(queuedPlayer.pos()) instanceof RevivalAltarBlockEntity revivalAltarBlockEntity) {
             if (revivalAltarBlockEntity.isMultiblock(world, revivalAltarBlockEntity.getBlockPos())) {
+                player.sendSystemMessage(Component.translatable("selectWorld.hardcore_revived.revival_notification").withStyle(ChatFormatting.GREEN));
                 // Starts a revive but with style
                 revivalAltarBlockEntity.startCraft();
             } else {
