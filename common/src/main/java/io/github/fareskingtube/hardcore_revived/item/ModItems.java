@@ -31,13 +31,24 @@ public class ModItems {
 
     // TODO: add diamond butcher knife
     public static final Item BUTCHER_KNIFE = registerItem("butcher_knife", new SwordItem(ModToolMaterials.BUTCHER_KNIFE_MATERIAL, new Item.Properties()
-            .attributes(SwordItem.createAttributes(ModToolMaterials.BUTCHER_KNIFE_MATERIAL, 3, -2f))) {
+            .attributes(SwordItem.createAttributes(ModToolMaterials.BUTCHER_KNIFE_MATERIAL, 2, -2f))) {
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
             super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
             tooltipComponents.add(Component.translatable("item." + Constants.MOD_ID + ".butcher_knife.tooltip_0").withStyle(ChatFormatting.DARK_GRAY));
         }
     });
+
+    // TODO: Add texture
+    // public static final Item DIAMOND_BUTCHER_KNIFE = registerItem("diamond_butcher_knife",
+    //         new SwordItem(ModToolMaterials.DIAMOND_BUTCHER_KNIFE_MATERIAL, new Item.Properties()
+    //                 .attributes(SwordItem.createAttributes(ModToolMaterials.DIAMOND_BUTCHER_KNIFE_MATERIAL, 2, -1.8f))) {
+    //             @Override
+    //             public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+    //                 super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+    //                 tooltipComponents.add(Component.translatable("item." + Constants.MOD_ID + ".butcher_knife.tooltip_0").withStyle(ChatFormatting.DARK_GRAY));
+    //             }
+    //         });
 
     public static final Item BLOOD = registerItem("blood", new Item(new Item.Properties()) {
         public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {

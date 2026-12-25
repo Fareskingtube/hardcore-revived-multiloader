@@ -23,6 +23,7 @@ public class ModModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators itemModelGenerator) {
         itemModelGenerator.generateFlatItem(ModItems.HARDCORE_HEART, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.BUTCHER_KNIFE, ModelTemplates.FLAT_ITEM);
+        // itemModelGenerator.generateFlatItem(ModItems.DIAMOND_BUTCHER_KNIFE, ModelTemplates.FLAT_ITEM);
         // itemModelGenerator.generateFlatItem(ModItems.HEART_EXTRACTOR, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.BLOOD, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.BINDING_TABLET, ModelTemplates.FLAT_ITEM);

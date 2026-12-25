@@ -1,6 +1,15 @@
-[//]: # (TODO: Add Stats from cursefore like in https://github.com/cubex2/chesttransporter/blob/master/README.md)
-
 # Hardcore Revived
+
+[//]: # (TODO: Uncomment when mod is approved after review)
+
+[//]: # ([![CurseForge Downloads]&#40;https://img.shields.io/curseforge/dt/PROJECT_ID?logo=curseforge&label=CurseForge&#41;]&#40;https://www.curseforge.com/minecraft/mc-mods/1903760&#41;)
+
+[//]: # ([![CurseForge Versions]&#40;https://img.shields.io/curseforge/game-versions/PROJECT_ID?label=For%20MC&#41;]&#40;https://www.curseforge.com/minecraft/mc-mods/1903760&#41;)
+
+[//]: # ()
+[//]: # ([![Modrinth Downloads]&#40;https://img.shields.io/modrinth/dt/chest-transporter?logo=modrinth&label=Modrinth&#41;]&#40;https://modrinth.com/mod/hardcore-revived&#41;)
+
+[//]: # ([![Modrinth Versions]&#40;https://img.shields.io/modrinth/game-versions/chest-transporter?label=For%20MC&#41;]&#40;https://modrinth.com/mod/hardcore-revived&#41;)
 
 This is a minecraft mod that tries to enhance the multiplayer hardcore experience by allowing you to revive your
 dead
@@ -13,7 +22,7 @@ heart in it.
 
 ## The Revival Altar
 
-The Revival Altar is the center of this mod it has 2 main functions:
+The Revival Altar is the centerpiece of this mod it has 2 main functions:
 
 1. It passively gives you regeneration while within its range.
 2. Allows you to revive your friends by placing a heart in it then getting your dead friend by selecting them with the hardcore heart.
@@ -79,8 +88,6 @@ Currently Hardcore Revived only works on version 1.21.1 of minecraft.
 
 These are mods you must have in your `mods/` folder for the mod to work correctly:
 
-[//]: # (TODO: Add diffrent links based on the platform)
-
 * [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api/)
   Version [0.116.19+1.21.1](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/10034317) or higher. **(Fabric)**
 * [Patchouli](https://modrinth.com/mod/patchouli/versions)
@@ -110,7 +117,7 @@ fine.
 
 # Installation
 
-To install the mod you just need to put the corosponding `.jar` file in your
+To install the mod you just need to put the corresponding `.jar` file in your
 `YOUR_MINECRAFT_INSTANCE/mods/` folder with the [Dependency Mods](#dependencies) on a [Fabric](https://fabricmc.net/) or [NeoForge](https://neoforged.net/)
 installation.
 
@@ -169,7 +176,6 @@ Most other assets were made entirely by the [authors](#authors).
 
 **You're allowed to use this mod in your modpack. You don't have to ask permission.**
 
-[//]: # (TODO: Add Discord Link)
 Although I would be interested in knowing what you're making. Take a look at the [discord](https://discord.gg/ax77CExRx2) if you need my help or
 want to show your projects.
 

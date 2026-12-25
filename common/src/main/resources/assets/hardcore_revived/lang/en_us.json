@@ -44,6 +44,7 @@
   "selectWorld.hardcore_revived.hardcore_warn": "The world you have joined isn't hardcore. Hardcore Revived will not work properly unless the world is hardcore.",
   "selectWorld.hardcore_revived.revival_notification": "You are being revived",
 
+  "item.hardcore_revived.diamond_butcher_knife": "Diamond Butcher Knife",
   "item.hardcore_revived.butcher_knife": "Butcher Knife",
   "item.hardcore_revived.butcher_knife.tooltip_0": "Use to kill a passive mob to obtain blood",
   "item.hardcore_revived.hardcore_heart": "Hardcore Heart",

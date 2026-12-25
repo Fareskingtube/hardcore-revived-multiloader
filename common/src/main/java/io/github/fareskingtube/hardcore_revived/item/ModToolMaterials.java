@@ -17,7 +17,13 @@ public enum ModToolMaterials implements Tier {
             6.0F,
             2.0F,
             14,
-            () -> Ingredient.of(Items.IRON_INGOT));
+            () -> Ingredient.of(Items.IRON_INGOT)),
+    DIAMOND_BUTCHER_KNIFE_MATERIAL(BlockTags.INCORRECT_FOR_DIAMOND_TOOL,
+            200,
+            8.0F,
+            3.0F,
+            10,
+            () -> Ingredient.of(Items.DIAMOND));
 
     private final TagKey<Block> inverseTag;
     private final int itemDurability;
