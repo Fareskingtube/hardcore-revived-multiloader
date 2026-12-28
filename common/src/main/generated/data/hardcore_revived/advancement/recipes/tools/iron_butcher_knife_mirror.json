@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "hardcore_revived:butcher_knife"
+            "items": "hardcore_revived:iron_butcher_knife"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "hardcore_revived:butcher_knife"
+        "recipe": "hardcore_revived:iron_butcher_knife_mirror"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "hardcore_revived:butcher_knife"
+      "hardcore_revived:iron_butcher_knife_mirror"
     ]
   }
 }

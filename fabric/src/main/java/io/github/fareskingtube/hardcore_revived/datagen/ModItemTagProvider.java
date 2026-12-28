@@ -16,7 +16,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
     @Override
     protected void addTags(HolderLookup.Provider lookup) {
         getOrCreateTagBuilder(ItemTags.SWORDS)
-                .add(ModItems.BUTCHER_KNIFE);
-        // .add(ModItems.DIAMOND_BUTCHER_KNIFE);
+                .add(ModItems.IRON_BUTCHER_KNIFE)
+                .add(ModItems.DIAMOND_BUTCHER_KNIFE);
     }
 }

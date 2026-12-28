@@ -37,6 +37,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .define('D', Blocks.DEEPSLATE_TILES)
                 .unlockedBy(getHasName(ModBlocks.REVIVAL_ALTAR), has(ModBlocks.BLOOD_BLOCK))
                 .save(exporter);
+
         // Heart Injector recipe (temporary)
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.HEART_INJECTOR)
                 .pattern("I ")
@@ -45,7 +46,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .define('G', Items.GLASS_BOTTLE)
                 .unlockedBy(getHasName(Items.GLASS_BOTTLE), has(ModItems.HEART_INJECTOR))
                 .save(exporter);
-        // Heart Extractor recipe (temporary)
+
+        // Heart Extractor recipe
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.HEART_EXTRACTOR)
                 .pattern("BD ")
                 .pattern("DG ")
@@ -56,14 +58,39 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(Items.STICK), has(ModItems.HEART_EXTRACTOR))
                 .save(exporter);
 
-        // Butcher Knife Recipe
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BUTCHER_KNIFE)
+        // Iron Butcher Knife Recipes
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.IRON_BUTCHER_KNIFE)
+                .pattern(" I")
+                .pattern("S ")
+                .define('I', Items.IRON_INGOT)
+                .define('S', Items.STICK)
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(ModItems.IRON_BUTCHER_KNIFE))
+                .save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.IRON_BUTCHER_KNIFE)
                 .pattern("I ")
                 .pattern(" S")
                 .define('I', Items.IRON_INGOT)
                 .define('S', Items.STICK)
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(ModItems.BUTCHER_KNIFE))
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(ModItems.IRON_BUTCHER_KNIFE))
+                .save(exporter, "iron_butcher_knife_mirror");
+
+        // Diamond Butcher Knife Recipes
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.DIAMOND_BUTCHER_KNIFE)
+                .pattern(" D")
+                .pattern("S ")
+                .define('D', Items.DIAMOND)
+                .define('S', Items.STICK)
+                .unlockedBy(getHasName(Items.DIAMOND), has(ModItems.DIAMOND_BUTCHER_KNIFE))
                 .save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.DIAMOND_BUTCHER_KNIFE)
+                .pattern("D ")
+                .pattern(" S")
+                .define('D', Items.DIAMOND)
+                .define('S', Items.STICK)
+                .unlockedBy(getHasName(Items.DIAMOND), has(ModItems.DIAMOND_BUTCHER_KNIFE))
+                .save(exporter, "diamond_butcher_knife_mirror");
 
         // Blood Recipes
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLOOD_BLOCK)
@@ -81,7 +108,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(ModItems.HARDCORE_HEART), has(ModItems.HARDCORE_HEART))
                 .save(exporter);
 
-        // Reset Binding Tablet Recipe
+        // Reset Binding Tablet Recipes
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BINDING_TABLET)
                 .requires(ModItems.BINDING_TABLET)
                 .unlockedBy(getHasName(ModItems.BINDING_TABLET), has(ModItems.BINDING_TABLET))
@@ -96,6 +123,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(ModItems.BLOOD), has(ModItems.BLOOD))
                 .save(exporter);
 
+        // Dead Man Switch Recipe
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.DEAD_MAN_SWITCH)
                 .pattern(" R ")
                 .pattern("RDR")

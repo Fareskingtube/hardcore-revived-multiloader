@@ -74,7 +74,7 @@ public class EventHelpers {
                     maxHealth.setBaseValue(maxHealth.getValue() - config.killPenalty);
                 }
             }
-            if (livingEntity instanceof AgeableMob victim && killer.getMainHandItem().getItem() == ModItems.BUTCHER_KNIFE) {
+            if (livingEntity instanceof AgeableMob victim && (killer.getMainHandItem().getItem() == ModItems.IRON_BUTCHER_KNIFE || killer.getMainHandItem().getItem() == ModItems.DIAMOND_BUTCHER_KNIFE)) {
                 int count = victim.getRandom().nextIntBetweenInclusive(1, 3);
                 Containers.dropItemStack(
                         victim.level(),

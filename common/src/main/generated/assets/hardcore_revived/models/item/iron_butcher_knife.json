@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "hardcore_revived:item/iron_butcher_knife"
+  }
+}

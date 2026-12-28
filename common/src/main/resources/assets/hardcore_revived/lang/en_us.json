@@ -45,7 +45,7 @@
   "selectWorld.hardcore_revived.revival_notification": "You are being revived",
 
   "item.hardcore_revived.diamond_butcher_knife": "Diamond Butcher Knife",
-  "item.hardcore_revived.butcher_knife": "Butcher Knife",
+  "item.hardcore_revived.iron_butcher_knife": "Iron Butcher Knife",
   "item.hardcore_revived.butcher_knife.tooltip_0": "Use to kill a passive mob to obtain blood",
   "item.hardcore_revived.hardcore_heart": "Hardcore Heart",
   "item.hardcore_revived.heart_extractor": "Heart Extractor",
