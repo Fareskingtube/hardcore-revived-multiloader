@@ -1,15 +1,10 @@
-# Hardcore Revived
+# Hardcore Revived [![CurseForge Downloads](https://img.shields.io/curseforge/dt/1903760?logo=curseforge&style=flat-square&label=CurseForge)](https://www.curseforge.com/minecraft/mc-mods/hardcore-revived)
 
-[//]: # (TODO: Uncomment when mod is approved after review)
+[//]: # (TODO: Uncomment when mod is approved on modrinth)
 
-[//]: # ([![CurseForge Downloads]&#40;https://img.shields.io/curseforge/dt/PROJECT_ID?logo=curseforge&label=CurseForge&#41;]&#40;https://www.curseforge.com/minecraft/mc-mods/1903760&#41;)
+[//]: # ([![Modrinth Downloads]&#40;https://img.shields.io/modrinth/dt/hardcore-revived?logo=modrinth&label=Modrinth&#41;]&#40;https://modrinth.com/mod/hardcore-revived&#41;)
 
-[//]: # ([![CurseForge Versions]&#40;https://img.shields.io/curseforge/game-versions/PROJECT_ID?label=For%20MC&#41;]&#40;https://www.curseforge.com/minecraft/mc-mods/1903760&#41;)
-
-[//]: # ()
-[//]: # ([![Modrinth Downloads]&#40;https://img.shields.io/modrinth/dt/chest-transporter?logo=modrinth&label=Modrinth&#41;]&#40;https://modrinth.com/mod/hardcore-revived&#41;)
-
-[//]: # ([![Modrinth Versions]&#40;https://img.shields.io/modrinth/game-versions/chest-transporter?label=For%20MC&#41;]&#40;https://modrinth.com/mod/hardcore-revived&#41;)
+[//]: # ([![Modrinth Versions]&#40;https://img.shields.io/modrinth/game-versions/hardcore-revived?label=For%20MC&#41;]&#40;https://modrinth.com/mod/hardcore-revived&#41;)
 
 This is a minecraft mod that tries to enhance the multiplayer hardcore experience by allowing you to revive your
 dead
